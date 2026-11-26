@@ -8,27 +8,30 @@ Rearranging the words in a valid group gives the same solution. Replacing a word
 
 Inspired by [Matt Parker’s five five-letter words puzzle](https://www.youtube.com/watch?v=_-AfhLQfb6w).
 
-## Solver interface
+## Solver Rules
 
-Every solver takes one argument, the path to a UTF-8 text file with one word per line. It trims surrounding whitespace, ignores blank lines, and converts ASCII uppercase letters to lowercase. Each remaining line must contain exactly five letters from `a` to `z`. Duplicate spellings are merged and words with repeated letters are excluded.
+| Step | Rule |
+| --- | --- |
+| **Input** | Take exactly one argument: the path to a UTF-8 file with one word per line. |
+| **Prepare** | Trim whitespace from both ends of each line. Skip lines that are now empty. Make words lowercase. Each word must contain exactly five letters from a to z, with no internal spaces. |
+| **Filter** | Merge identical spellings after trimming and lowercasing. |
+| **Count** | Count groups of five words with no shared letters. Word order does not matter. Each distinct anagram spelling in the file counts separately as a replacement. |
+| **Output** | Print a single nonnegative integer to stdout. Print `0` if there are no valid groups. |
 
-The solver prints exactly one nonnegative integer to standard output, including `0` when there are no solutions. Every algorithm must return the same count for the same file.
+## Word Lists
 
-## Word lists
+| File | Unique Words | Words With Five Distinct Letters | Solutions |
+| --- | ---: | ---: | ---: |
+| [`data/small.txt`](data/small.txt) | 100 | 70 | 1 |
+| [`data/large.txt`](data/large.txt) | 15,921 | 10,176 | 831 |
 
-| File | Unique words | Words with five distinct letters |
-| --- | ---: | ---: |
-| [`data/small.txt`](data/small.txt) | 100 | 70 |
-| [`data/large.txt`](data/large.txt) | 15,921 | 10,176 |
-
-Every word in the small list also appears in the large list. Both files include words with repeated letters, which solvers skip.
 
 ## Benchmarking
 
 From the repository root, put the runner flags first, followed by the solver command and its input file.
 
 ```sh
-python3 run.py -r 3 -t 60 python3 solvers/brute_force.py data/small.txt
+python3 run.py -r 3 -t 60 python3 solvers/01_brute_force.py data/small.txt
 ```
 
 - `-r` / `--repeat` sets the number of attempts. The default is one.
